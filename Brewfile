@@ -54,6 +54,7 @@ cask "microsoft-onenote"
 brew "gnupg"
 brew "pinentry-mac"
 cask "adguard"
+cask "rustdesk"
 
 # --- Fonts ---
 cask "font-d2coding-nerd-font"
