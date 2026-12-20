@@ -1,0 +1,43 @@
+# Ghostty terminal configuration (~/.config/ghostty/config)
+
+# --- Font ---
+font-family = Source Code Pro
+font-family = JetBrainsMono Nerd Font
+font-family = D2CodingLigature Nerd Font
+font-size = 16
+adjust-cell-height = 25%
+font-thicken = true
+
+# --- Theme & Appearance ---
+theme = dark:Catppuccin Mocha,light:Catppuccin Latte
+background-opacity = 0.94
+background-blur = true
+unfocused-split-opacity = 0.78
+
+# --- Cursor ---
+cursor-style = bar
+cursor-style-blink = true
+mouse-hide-while-typing = true
+
+# --- Window & macOS Integration ---
+macos-titlebar-style = tabs
+macos-option-as-alt = true
+window-padding-x = 12
+window-padding-y = 10
+window-padding-balance = true
+window-save-state = always
+confirm-close-surface = false
+
+# --- Shell & Clipboard ---
+shell-integration = zsh
+shell-integration-features = cursor,sudo,title
+copy-on-select = clipboard
+clipboard-trim-trailing-spaces = true
+scrollback-limit = 10000000
+
+# --- Quick Terminal (Optional: global drop-down terminal) ---
+# keybind = global:ctrl+grave_accent=toggle_quick_terminal
+# quick-terminal-position = top
+
+# --- Machine-local overrides (ignored if file does not exist) ---
+config-file = ?config.local

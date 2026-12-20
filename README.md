@@ -13,6 +13,8 @@ macOS 개발 환경을 한 번에 초기화하기 위한 dotfiles 프로젝트�
 │   ├── antigravity/
 │   │   ├── cli-settings.json # Antigravity CLI 설정 프리셋 (~/.gemini/antigravity-cli/settings.json)
 │   │   └── ide-settings.json # Antigravity IDE 설정 프리셋 (~/Library/Application Support/Antigravity IDE/User/settings.json)
+│   ├── ghostty/
+│   │   └── config          # Ghostty 터미널 설정 프리셋 (~/.config/ghostty/config)
 │   ├── git/
 │   │   ├── gitconfig       # Git 글로벌 설정 프리셋 (~/.gitconfig)
 │   │   └── ignore          # Git 글로벌 무시 목록 (~/.gitignore_global)
@@ -42,7 +44,8 @@ macOS 개발 환경을 한 번에 초기화하기 위한 dotfiles 프로젝트�
 │   ├── git.sh              # 8. ~/.gitconfig, ~/.gitignore_global 심볼릭 링크
 │   ├── ssh.sh              # 9. ~/.ssh/config 심볼릭 링크 및 권한(700/600) 설정
 │   ├── gpg.sh              # 10. ~/.gnupg/gpg.conf, gpg-agent.conf 심볼릭 링크 및 권한 설정
-│   └── antigravity.sh      # 11. Antigravity CLI / IDE settings.json 심볼릭 링크
+│   ├── antigravity.sh      # 11. Antigravity CLI / IDE settings.json 심볼릭 링크
+│   └── ghostty.sh          # 12. ~/.config/ghostty/config 심볼릭 링크
 └── README.md
 ```
 
@@ -66,6 +69,7 @@ macOS 개발 환경을 한 번에 초기화하기 위한 dotfiles 프로젝트�
 9. **SSH 설정 프리셋 링크** (`scripts/ssh.sh`): `config/ssh/config`를 `~/.ssh/config`로 심볼릭 링크하고 `~/.ssh`(700) 및 `config`(600) 권한을 적용합니다. (개인키 파일은 Git에 포함하지 않으며 `~/.ssh/`에 직접 배치합니다.)
 10. **GPG 설정 프리셋 링크** (`scripts/gpg.sh`): `config/gnupg/gpg.conf`, `config/gnupg/gpg-agent.conf`를 `~/.gnupg/`로 심볼릭 링크하고 권한(`700`/`600`)을 적용한 뒤 `gpg-agent`를 재시작합니다. (개인키 파일은 Git에 포함하지 않으며 `~/.gnupg/`에서 직접 관리합니다.)
 11. **Antigravity 설정 프리셋 링크** (`scripts/antigravity.sh`): `config/antigravity/cli-settings.json`을 `~/.gemini/antigravity-cli/settings.json`으로, `config/antigravity/ide-settings.json`을 `~/Library/Application Support/Antigravity IDE/User/settings.json`으로 각각 심볼릭 링크합니다. 기존 파일이 있으면 타임스탬프 백업 후 연결합니다.
+12. **Ghostty 설정 프리셋 링크** (`scripts/ghostty.sh`): `config/ghostty/config`를 `~/.config/ghostty/config`로 심볼릭 링크합니다 (폰트, 테마, macOS 탭/Option-as-Alt, Zsh 셸 통합 포함). 기존 파일이 있으면 타임스탬프 백업 후 연결합니다.
 
 ### 옵션으로 실행 제어
 
@@ -73,7 +77,7 @@ macOS 개발 환경을 한 번에 초기화하기 위한 dotfiles 프로젝트�
 ./install.sh --no-upgrade
 ./install.sh --skip-mas
 ./install.sh --skip-macos
-./install.sh --skip-homebrew --skip-packages --skip-mas --skip-ohmyzsh --skip-zsh --skip-vim --skip-git --skip-ssh --skip-gpg --skip-antigravity
+./install.sh --skip-homebrew --skip-packages --skip-mas --skip-ohmyzsh --skip-zsh --skip-vim --skip-git --skip-ssh --skip-gpg --skip-antigravity --skip-ghostty
 ./install.sh --help
 ```
 
@@ -91,6 +95,7 @@ macOS 개발 환경을 한 번에 초기화하기 위한 dotfiles 프로젝트�
 ./scripts/ssh.sh
 ./scripts/gpg.sh
 ./scripts/antigravity.sh
+./scripts/ghostty.sh
 ```
 
 ## 커스터마이징
@@ -114,3 +119,4 @@ macOS 개발 환경을 한 번에 초기화하기 위한 dotfiles 프로젝트�
   - CLI 설정: `config/antigravity/cli-settings.json` (`$schema` 포함으로 에디터 자동완성 지원)
   - IDE 에디터 설정: `config/antigravity/ide-settings.json`
   - 두 파일 모두 심볼릭 링크로 연결되어 수정 시 즉시 반영됩니다.
+- **Ghostty 설정 수정**: `config/ghostty/config`를 편집하면 `~/.config/ghostty/config` 심볼릭 링크에 즉시 반영됩니다 (`Cmd+Shift+,`로 재로드). 머신별 추가 설정은 `~/.config/ghostty/config.local`에 작성하면 자동 로드되며 Git에 포함되지 않습니다.

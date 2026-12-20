@@ -37,6 +37,7 @@ brew "pnpm"
 cask "antigravity"
 cask "antigravity-ide"
 cask "flutter"
+cask "ghostty"
 
 # --- Graphic Design ---
 cask "figma"

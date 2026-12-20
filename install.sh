@@ -12,6 +12,7 @@
 #   9. Symlink SSH config preset (~/.ssh/config)
 #   10. Symlink GPG config presets (~/.gnupg/gpg.conf, gpg-agent.conf)
 #   11. Symlink Antigravity CLI and IDE settings presets
+#   12. Symlink Ghostty config preset (~/.config/ghostty/config)
 
 set -euo pipefail
 
@@ -30,6 +31,7 @@ SKIP_GIT=false
 SKIP_SSH=false
 SKIP_GPG=false
 SKIP_ANTIGRAVITY=false
+SKIP_GHOSTTY=false
 NO_UPGRADE=false
 
 usage() {
@@ -48,6 +50,7 @@ macOS dotfiles 초기 설정을 순차적으로 실행합니다.
   9. SSH 설정 프리셋 심볼릭 링크 (~/.ssh/config)
   10. GPG 설정 프리셋 심볼릭 링크 (~/.gnupg/gpg.conf, gpg-agent.conf)
   11. Antigravity CLI / IDE settings.json 프리셋 심볼릭 링크
+  12. Ghostty 설정 프리셋 심볼릭 링크 (~/.config/ghostty/config)
 
 Options:
   --no-upgrade        이미 설치된 Brew/MAS 패키지는 업그레이드하지 않고 미설치 항목만 설치합니다.
@@ -62,6 +65,7 @@ Options:
   --skip-ssh          SSH 설정 링크 단계를 건너뜁니다.
   --skip-gpg          GPG 설정 링크 단계를 건너뜁니다.
   --skip-antigravity  Antigravity 설정 링크 단계를 건너뜁니다.
+  --skip-ghostty      Ghostty 설정 링크 단계를 건너뜁니다.
   -h, --help          이 도움말을 출력합니다.
 EOF
 }
@@ -115,6 +119,10 @@ parse_args() {
         ;;
       --skip-antigravity)
         SKIP_ANTIGRAVITY=true
+        shift
+        ;;
+      --skip-ghostty)
+        SKIP_GHOSTTY=true
         shift
         ;;
       -h|--help)
@@ -175,6 +183,7 @@ main() {
   run_step "$SKIP_SSH" "SSH 설정 링크" "ssh.sh"
   run_step "$SKIP_GPG" "GPG 설정 링크" "gpg.sh"
   run_step "$SKIP_ANTIGRAVITY" "Antigravity 설정 링크" "antigravity.sh"
+  run_step "$SKIP_GHOSTTY" "Ghostty 설정 링크" "ghostty.sh"
 
   log_step "모든 설정이 완료되었습니다!"
 }
