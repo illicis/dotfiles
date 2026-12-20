@@ -14,5 +14,6 @@
   "files.trimTrailingWhitespace": true,
   "files.insertFinalNewline": true,
   "editor.minimap.enabled": false,
-  "breadcrumbs.enabled": true
+  "breadcrumbs.enabled": true,
+  "security.promptForLocalFileProtocolHandling": false
 }
