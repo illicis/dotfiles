@@ -1,0 +1,16 @@
+.DS_Store
+Brewfile.lock.json
+*.local
+
+# Prevent accidentally committing SSH private keys
+config/ssh/id_*
+config/ssh/*-GitHub
+config/ssh/*.pem
+config/ssh/*.key
+
+# Prevent accidentally committing GPG private keys and keyrings
+config/gnupg/private-keys-v1.d/
+config/gnupg/*.gpg
+config/gnupg/*.kbx
+config/gnupg/*.asc
+config/gnupg/*.key

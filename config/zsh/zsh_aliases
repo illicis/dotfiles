@@ -1,0 +1,37 @@
+# Zsh aliases (~/.zsh_aliases)
+
+# Navigation
+alias ..='cd ..'
+alias ...='cd ../..'
+alias ....='cd ../../..'
+
+# Modern CLI replacements (enabled only when installed)
+if command -v eza >/dev/null 2>&1; then
+  alias ls='eza --icons --group-directories-first'
+  alias ll='eza -la --icons --group-directories-first --git'
+  alias lt='eza --tree --level=2 --icons'
+else
+  alias ll='ls -la'
+fi
+
+if command -v bat >/dev/null 2>&1; then
+  alias cat='bat --paging=never'
+fi
+
+if command -v nvim >/dev/null 2>&1; then
+  alias vi='nvim'
+  alias vim='nvim'
+fi
+
+# Git shortcuts
+alias gs='git status -sb'
+alias ga='git add'
+alias gc='git commit'
+alias gd='git diff'
+alias gl='git log --oneline --graph --decorate -n 20'
+alias gp='git push'
+alias gco='git checkout'
+alias gsw='git switch'
+
+# Reload shell configuration
+alias reload='source ~/.zprofile && source ~/.zshrc'

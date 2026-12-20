@@ -1,0 +1,11 @@
+{
+  "$schema": "https://antigravity.google/schemas/v1/settings.json",
+  "agentMode": "default",
+  "colorScheme": "adaptive",
+  "notifications": true,
+  "usageIndicators": [
+    "context",
+    "quota",
+    "reset"
+  ]
+}

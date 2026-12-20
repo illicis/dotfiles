@@ -1,0 +1,19 @@
+# Load machine-local SSH overrides if present (ignored when missing)
+Include ~/.ssh/config.local
+
+# GitHub - illicis (default)
+Host github.com
+    IdentityFile ~/.ssh/illicis-GitHub
+
+# Shared settings for all GitHub hosts
+Host github.com *.github.com
+    HostName github.com
+    User git
+    IdentitiesOnly yes
+    PreferredAuthentications publickey
+
+# Global defaults
+Host *
+    IgnoreUnknown UseKeychain
+    AddKeysToAgent yes
+    UseKeychain yes

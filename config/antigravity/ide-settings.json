@@ -1,0 +1,18 @@
+{
+  "editor.fontSize": 15,
+  "terminal.integrated.fontSize": 14,
+  "telemetry.telemetryLevel": "off",
+  "editor.fontFamily": "'Source Code Pro', monospace",
+  "terminal.integrated.fontFamily": "'Source Code Pro', monospace",
+  "editor.lineHeight": 1.6,
+  "terminal.integrated.lineHeight": 1.6,
+  "editor.cursorBlinking": "smooth",
+  "editor.cursorSmoothCaretAnimation": "on",
+  "editor.renderWhitespace": "boundary",
+  "files.autoSave": "onFocusChange",
+  "editor.formatOnSave": true,
+  "files.trimTrailingWhitespace": true,
+  "files.insertFinalNewline": true,
+  "editor.minimap.enabled": false,
+  "breadcrumbs.enabled": true
+}

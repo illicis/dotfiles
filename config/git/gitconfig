@@ -1,0 +1,53 @@
+# Global Git configuration (~/.gitconfig)
+
+[user]
+	name = Shion
+	email = shion@commuzone.com
+	signingkey = B0D2F2B2
+
+[init]
+	defaultBranch = main
+
+[core]
+	excludesfile = ~/.gitignore_global
+	autocrlf = input
+	# Display UTF-8 (e.g., Korean) filenames properly instead of octal escapes
+	quotepath = false
+	# Normalize macOS NFD filenames to NFC
+	precomposeunicode = true
+
+[pull]
+	rebase = true
+
+[rebase]
+	autoStash = true
+
+[fetch]
+	prune = true
+
+[push]
+	default = simple
+	autoSetupRemote = true
+
+[merge]
+	conflictstyle = zdiff3
+
+[diff]
+	algorithm = histogram
+	colorMoved = default
+
+[rerere]
+	enabled = true
+
+[color]
+	ui = auto
+
+[commit]
+	gpgsign = true
+
+[tag]
+	gpgsign = true
+
+[gpg]
+	# Explicit Homebrew path so GUI IDEs can locate gpg without shell PATH
+	program = /opt/homebrew/bin/gpg

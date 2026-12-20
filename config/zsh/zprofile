@@ -1,0 +1,31 @@
+# Zsh login shell configuration (~/.zprofile)
+
+# Keep PATH entries unique
+typeset -U path PATH
+
+# Homebrew
+if [[ -x "/opt/homebrew/bin/brew" ]]; then
+  eval "$(/opt/homebrew/bin/brew shellenv)"
+elif [[ -x "/usr/local/bin/brew" ]]; then
+  eval "$(/usr/local/bin/brew shellenv)"
+fi
+
+# pnpm global binaries
+export PNPM_HOME="$HOME/Library/pnpm"
+path=("$PNPM_HOME" $path)
+
+# Flutter / Dart pub global binaries
+path=("$HOME/.pub-cache/bin" $path)
+
+# Default editor for CLI tools (e.g., git)
+if command -v nvim >/dev/null 2>&1; then
+  export EDITOR="nvim"
+else
+  export EDITOR="vim"
+fi
+export VISUAL="$EDITOR"
+
+# Load machine-local overrides if present
+if [[ -f "$HOME/.zprofile.local" ]]; then
+  source "$HOME/.zprofile.local"
+fi

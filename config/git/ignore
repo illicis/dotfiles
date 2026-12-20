@@ -1,0 +1,14 @@
+# Global Git ignore rules (~/.gitignore_global)
+
+# macOS metadata
+.DS_Store
+.AppleDouble
+.LSOverride
+._*
+.Spotlight-V100
+.Trashes
+
+# Editor swap and backup files
+*.swp
+*.swo
+*~

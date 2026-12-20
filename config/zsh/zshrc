@@ -1,0 +1,29 @@
+# Zsh interactive shell configuration (~/.zshrc)
+
+# Oh My Zsh
+export ZSH="$HOME/.oh-my-zsh"
+if [[ -d "$ZSH" ]]; then
+  ZSH_THEME="robbyrussell"
+  plugins=(git)
+  source "$ZSH/oh-my-zsh.sh"
+fi
+
+# fzf key bindings (Ctrl-R, Ctrl-T, Alt-C) and fuzzy completion
+if command -v fzf >/dev/null 2>&1; then
+  source <(fzf --zsh)
+fi
+
+# Set GPG_TTY so pinentry prompts work properly in interactive terminals
+if command -v gpg >/dev/null 2>&1 && [[ -t 0 ]]; then
+  export GPG_TTY="$(tty)"
+fi
+
+# Load custom aliases if present
+if [[ -f "$HOME/.zsh_aliases" ]]; then
+  source "$HOME/.zsh_aliases"
+fi
+
+# Load machine-local overrides if present
+if [[ -f "$HOME/.zshrc.local" ]]; then
+  source "$HOME/.zshrc.local"
+fi

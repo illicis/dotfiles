@@ -1,0 +1,13 @@
+# Mac App Store Applications (installed via mas + brew bundle)
+# Prerequisite: Sign in to the Mac App Store app with your Apple Account first.
+# (`mas signin` is not supported on modern macOS.)
+#
+# How to find app IDs:
+#   - List installed apps: mas list
+#   - Search App Store:    mas search "<app name>"
+
+# --- Social ---
+mas "KakaoTalk", id: 869223134
+
+# --- Dev ---
+mas "Xcode", id: 497799835

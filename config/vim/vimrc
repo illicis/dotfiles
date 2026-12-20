@@ -1,0 +1,124 @@
+" Recommended Vim / Neovim configuration (~/.vimrc)
+
+if !has('nvim')
+  set nocompatible
+  set encoding=utf-8
+endif
+
+syntax enable
+filetype plugin indent on
+
+" ------------------------------------------------------------------------------
+" UI & Appearance
+" ------------------------------------------------------------------------------
+set number
+set relativenumber
+set cursorline
+set showcmd
+set showmatch
+set laststatus=2
+set signcolumn=yes
+set scrolloff=5
+set sidescrolloff=5
+set splitright
+set splitbelow
+set wildmenu
+set background=dark
+
+if has('termguicolors')
+  set termguicolors
+endif
+
+" Built-in dark colorscheme (silently skipped if unavailable)
+silent! colorscheme habamax
+
+" ------------------------------------------------------------------------------
+" Indentation & Formatting
+" ------------------------------------------------------------------------------
+set expandtab
+set tabstop=2
+set shiftwidth=2
+set softtabstop=2
+set autoindent
+set smartindent
+set nowrap
+set backspace=indent,eol,start
+
+" ------------------------------------------------------------------------------
+" Search
+" ------------------------------------------------------------------------------
+set incsearch
+set hlsearch
+set ignorecase
+set smartcase
+
+" ------------------------------------------------------------------------------
+" Behavior, Clipboard & Files
+" ------------------------------------------------------------------------------
+set mouse=a
+set hidden
+set updatetime=300
+set nobackup
+set nowritebackup
+set noswapfile
+
+if has('unnamedplus')
+  set clipboard=unnamed,unnamedplus
+else
+  set clipboard=unnamed
+endif
+
+" Persistent undo history
+if has('persistent_undo')
+  let s:undo_dir = has('nvim') ? expand('~/.local/state/nvim/undo') : expand('~/.vim/undodir')
+  if !isdirectory(s:undo_dir)
+    call mkdir(s:undo_dir, 'p', 0700)
+  endif
+  let &undodir = s:undo_dir
+  set undofile
+endif
+
+" Restore last cursor position when reopening a file
+augroup RestoreCursor
+  autocmd!
+  autocmd BufReadPost *
+        \ if line("'\"") >= 1 && line("'\"") <= line("$") && &ft !~# 'commit'
+        \ |   exe "normal! g`\""
+        \ | endif
+augroup END
+
+" ------------------------------------------------------------------------------
+" Homebrew fzf Integration
+" ------------------------------------------------------------------------------
+if isdirectory('/opt/homebrew/opt/fzf')
+  set runtimepath+=/opt/homebrew/opt/fzf
+elseif isdirectory('/usr/local/opt/fzf')
+  set runtimepath+=/usr/local/opt/fzf
+endif
+
+" ------------------------------------------------------------------------------
+" Keymaps
+" ------------------------------------------------------------------------------
+let mapleader = " "
+
+" Clear search highlight
+nnoremap <silent> <leader><space> :nohlsearch<CR>
+
+" Quick save and quit
+nnoremap <leader>w :w<CR>
+nnoremap <leader>q :q<CR>
+
+" Navigate between split windows
+nnoremap <C-h> <C-w>h
+nnoremap <C-j> <C-w>j
+nnoremap <C-k> <C-w>k
+nnoremap <C-l> <C-w>l
+
+" Keep visual selection while indenting
+vnoremap < <gv
+vnoremap > >gv
+
+" Load machine-local overrides if present
+if filereadable(expand('~/.vimrc.local'))
+  source ~/.vimrc.local
+endif
