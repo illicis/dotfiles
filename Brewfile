@@ -27,6 +27,7 @@ cask "perplexity"
 cask "google-gemini"
 
 # --- Web Browsers ---
+brew "defaultbrowser"
 cask "google-chrome"
 cask "microsoft-edge"
 
