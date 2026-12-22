@@ -178,6 +178,14 @@ if ! defaults write com.apple.assistant.support "Search Queries Data Sharing Sta
 fi
 
 # ------------------------------------------------------------------------------
+# Google Chrome
+# ------------------------------------------------------------------------------
+log_info "Google Chrome 설정 적용 중..."
+
+# Disable the default browser check and prompt
+defaults write com.google.Chrome DefaultBrowserSettingEnabled -bool false
+
+# ------------------------------------------------------------------------------
 # Apply Changes
 # ------------------------------------------------------------------------------
 log_info "변경 사항 반영을 위해 관련 macOS 프로세스를 재시작합니다..."
