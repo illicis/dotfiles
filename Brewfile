@@ -21,6 +21,7 @@ brew "yt-dlp"
 cask "rectangle"
 cask "appcleaner"
 cask "shottr"
+cask "utm"
 
 # --- AI Agents ---
 cask "perplexity"
