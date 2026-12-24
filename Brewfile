@@ -32,6 +32,7 @@ cask "google-chrome"
 cask "microsoft-edge"
 
 # --- Dev ---
+brew "cocoapods"
 brew "mise"
 brew "neovim"
 brew "pnpm"
