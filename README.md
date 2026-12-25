@@ -64,7 +64,7 @@ macOS 개발 환경을 한 번에 초기화하기 위한 dotfiles 프로젝트�
 3. **Mac App Store 앱 설치** (`scripts/mas.sh`): `Brewfile.mas`에 정의된 앱을 `mas` CLI + `brew bundle`로 설치합니다. (사전에 Mac App Store 앱에 로그인되어 있어야 합니다.)
 4. **macOS 환경 설정** (`scripts/macos.sh`): 화면 모드(다크 모드), 키보드, 트랙패드, Finder, Dock, 메뉴 막대/시계, Stage Manager, 스크린샷(`~/Downloads`), TextEdit, Spotlight, Google Chrome 설정을 적용하고 관련 프로세스를 재시작합니다.
 5. **Oh My Zsh 설치** (`scripts/ohmyzsh.sh`): 미설치 시 `~/.oh-my-zsh`에 무인 모드로 설치합니다 (`RUNZSH=no`, `CHSH=no`, `KEEP_ZSHRC=yes`로 기존 `~/.zshrc`를 보존하며, 이미 설치되어 있으면 스킵).
-6. **Zsh 설정 프리셋 링크** (`scripts/zsh.sh`): `config/zsh/zprofile`, `config/zsh/zshrc`, `config/zsh/zsh_aliases`를 각각 `~/.zprofile`, `~/.zshrc`, `~/.zsh_aliases`로 심볼릭 링크합니다 (Oh My Zsh, `brew shellenv`, `pnpm`, `flutter`, `fzf`, `gnupg` 연동 및 별칭 포함). 기존 파일이 있으면 타임스탬프 백업 후 연결합니다.
+6. **Zsh 설정 프리셋 링크** (`scripts/zsh.sh`): `config/zsh/zprofile`, `config/zsh/zshrc`, `config/zsh/zsh_aliases`를 각각 `~/.zprofile`, `~/.zshrc`, `~/.zsh_aliases`로 심볼릭 링크합니다 (Oh My Zsh, `brew shellenv`, `pnpm`, `flutter`, `Android SDK`, `fzf`, `gnupg` 연동 및 별칭 포함). 기존 파일이 있으면 타임스탬프 백업 후 연결합니다.
 7. **Vim / Neovim 설정 프리셋 링크** (`scripts/vim.sh`): `config/vim/vimrc`를 `~/.vimrc`로, `config/nvim/init.vim`을 `~/.config/nvim/init.vim`으로 심볼릭 링크해 Vim과 Neovim(`vim` 별칭) 모두 동일한 설정을 공유하도록 합니다.
 8. **Git 글로벌 설정 프리셋 링크** (`scripts/git.sh`): `config/git/gitconfig`와 `config/git/ignore`를 각각 `~/.gitconfig`, `~/.gitignore_global`로 심볼릭 링크합니다 (커밋·태그 GPG 서명 활성화 포함).
 9. **SSH 설정 프리셋 링크** (`scripts/ssh.sh`): `config/ssh/config`를 `~/.ssh/config`로 심볼릭 링크하고 `~/.ssh`(700) 및 `config`(600) 권한을 적용합니다. (개인키 파일은 Git에 포함하지 않으며 `~/.ssh/`에 직접 배치합니다.)
