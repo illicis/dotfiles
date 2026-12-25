@@ -45,7 +45,8 @@ macOS 개발 환경을 한 번에 초기화하기 위한 dotfiles 프로젝트�
 │   ├── ssh.sh              # 9. ~/.ssh/config 심볼릭 링크 및 권한(700/600) 설정
 │   ├── gpg.sh              # 10. ~/.gnupg/gpg.conf, gpg-agent.conf 심볼릭 링크 및 권한 설정
 │   ├── antigravity.sh      # 11. Antigravity CLI / IDE settings.json 심볼릭 링크
-│   └── ghostty.sh          # 12. ~/.config/ghostty/config 심볼릭 링크
+│   ├── ghostty.sh          # 12. ~/.config/ghostty/config 심볼릭 링크
+│   └── smb.sh              # [독립 실행] 비로그인 전용 계정 및 /Users/Shared SMB 공유 폴더 구성
 └── README.md
 ```
 
@@ -98,6 +99,19 @@ macOS 개발 환경을 한 번에 초기화하기 위한 dotfiles 프로젝트�
 ./scripts/ghostty.sh
 ```
 
+### 독립 실행 스크립트 (`install.sh` 미포함)
+
+```bash
+# 대화형 입력으로 /Users/Shared 하위 폴더 이름과 전용 계정명을 지정해 SMB 공유 구성
+./scripts/smb.sh
+
+# 옵션으로 직접 지정하거나 구형 클라이언트 호환 / 비밀번호 재설정 / 제거
+./scripts/smb.sh --folder Share --user magician
+./scripts/smb.sh --no-encrypt
+./scripts/smb.sh --reset-password
+./scripts/smb.sh --remove
+```
+
 ## 커스터마이징
 
 - **패키지 목록 수정**: `Brewfile`에 원하는 `brew`, `cask` 항목을 추가하거나 주석을 해제하세요.
@@ -120,3 +134,7 @@ macOS 개발 환경을 한 번에 초기화하기 위한 dotfiles 프로젝트�
   - IDE 에디터 설정: `config/antigravity/ide-settings.json`
   - 두 파일 모두 심볼릭 링크로 연결되어 수정 시 즉시 반영됩니다.
 - **Ghostty 설정 수정**: `config/ghostty/config`를 편집하면 `~/.config/ghostty/config` 심볼릭 링크에 즉시 반영됩니다 (`Cmd+Shift+,`로 재로드). 머신별 추가 설정은 `~/.config/ghostty/config.local`에 작성하면 자동 로드되며 Git에 포함되지 않습니다.
+- **SMB 파일 공유 설정 (`scripts/smb.sh`)**: `install.sh`에는 포함되지 않으며 필요한 Mac에서만 직접 실행합니다.
+  - **Windows / Linux / Android에서 NTLMv2 인증이 거부되는 경우**: macOS에서 CLI로 생성한 계정은 NTLM 해시가 바로 활성화되지 않을 수 있습니다. 최초 1회 **시스템 설정 > 일반 > 공유 > 파일 공유 > (i) > 옵션 > "Windows 파일 공유"**에서 전용 계정을 체크하고 비밀번호를 입력해 활성화하세요.
+  - **구형 클라이언트 연결 실패 시**: SMBv3 전송 암호화(`-E 1`)를 지원하지 않는 클라이언트라면 `./scripts/smb.sh --no-encrypt`로 재실행해 암호화 강제를 해제할 수 있습니다.
+  - **보안 참고**: 공용 Wi-Fi 환경에서는 TCP 445 포트가 로컬 네트워크에 노출되므로 macOS 방화벽 및 파일 공유 활성화 상태에 유의하세요.
