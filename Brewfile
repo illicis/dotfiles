@@ -20,6 +20,7 @@ brew "mas"
 brew "yt-dlp"
 cask "rectangle"
 cask "appcleaner"
+cask "crisp"
 cask "shottr"
 cask "utm"
 
