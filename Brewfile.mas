@@ -9,5 +9,8 @@
 # --- Social ---
 mas "KakaoTalk", id: 869223134
 
+# --- Utilities ---
+mas "Windows App", id: 1295203466
+
 # --- Dev ---
 mas "Xcode", id: 497799835
