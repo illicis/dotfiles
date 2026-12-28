@@ -58,6 +58,7 @@ brew "gnupg"
 brew "pinentry-mac"
 cask "adguard"
 cask "rustdesk"
+cask "tailscale-app"
 
 # --- Fonts ---
 cask "font-d2coding-nerd-font"
