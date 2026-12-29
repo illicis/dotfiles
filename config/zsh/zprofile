@@ -28,6 +28,11 @@ if [[ -d "$ANDROID_HOME" ]]; then
   )
 fi
 
+# mise shims for non-interactive login shells and IDEs
+if command -v mise >/dev/null 2>&1; then
+  eval "$(mise activate zsh --shims)"
+fi
+
 # Default editor for CLI tools (e.g., git)
 if command -v nvim >/dev/null 2>&1; then
   export EDITOR="nvim"
