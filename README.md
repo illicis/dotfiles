@@ -62,7 +62,7 @@ macOS 개발 환경을 한 번에 초기화하기 위한 dotfiles 프로젝트�
 1. **Homebrew 설치** (`scripts/homebrew.sh`): 미설치 시 Homebrew를 설치하고 Apple Silicon(`/opt/homebrew`) 및 Intel(`/usr/local`) 경로를 자동 감지해 `~/.zprofile`에 등록합니다.
 2. **Homebrew 패키지 일괄 설치** (`scripts/packages.sh`): `brew update` 후 `Brewfile`에 정의된 패키지를 `brew bundle`로 한 번에 설치합니다 (`mas` CLI 포함). `.pkg` 인스톨러가 포함된 Cask 설치 중 비밀번호 입력으로 멈추지 않도록 시작 시 `sudo` 인증을 한 번 받고 백그라운드에서 세션을 자동 갱신합니다.
 3. **Mac App Store 앱 설치** (`scripts/mas.sh`): `Brewfile.mas`에 정의된 앱을 `mas` CLI + `brew bundle`로 설치합니다. (사전에 Mac App Store 앱에 로그인되어 있어야 합니다.)
-4. **macOS 환경 설정** (`scripts/macos.sh`): 화면 모드(다크 모드), 키보드, 트랙패드, Finder, Dock, 메뉴 막대/시계, Stage Manager, 스크린샷(`~/Downloads`), TextEdit, Spotlight, Google Chrome 설정을 적용하고 관련 프로세스를 재시작합니다.
+4. **macOS 환경 설정** (`scripts/macos.sh`): 화면 모드(다크 모드), 키보드(macOS Tahoe 26.x 감지 시 AutoFill 휴리스틱 버그 우회를 위한 `NSAutoFillHeuristicControllerEnabled` 전역 비활성화 포함), 트랙패드, Finder, Dock, 메뉴 막대/시계, Stage Manager, 스크린샷(`~/Downloads`), TextEdit, Spotlight, Google Chrome 설정을 적용하고 관련 프로세스를 재시작합니다.
 5. **Oh My Zsh 설치** (`scripts/ohmyzsh.sh`): 미설치 시 `~/.oh-my-zsh`에 무인 모드로 설치합니다 (`RUNZSH=no`, `CHSH=no`, `KEEP_ZSHRC=yes`로 기존 `~/.zshrc`를 보존하며, 이미 설치되어 있으면 스킵).
 6. **Zsh 설정 프리셋 링크** (`scripts/zsh.sh`): `config/zsh/zprofile`, `config/zsh/zshrc`, `config/zsh/zsh_aliases`를 각각 `~/.zprofile`, `~/.zshrc`, `~/.zsh_aliases`로 심볼릭 링크합니다 (Oh My Zsh, `brew shellenv`, `pnpm`, `flutter`, `Android SDK`, `mise`, `fzf`, `gnupg` 연동 및 별칭 포함). 기존 파일이 있으면 타임스탬프 백업 후 연결합니다.
 7. **Vim / Neovim 설정 프리셋 링크** (`scripts/vim.sh`): `config/vim/vimrc`를 `~/.vimrc`로, `config/nvim/init.vim`을 `~/.config/nvim/init.vim`으로 심볼릭 링크해 Vim과 Neovim(`vim` 별칭) 모두 동일한 설정을 공유하도록 합니다.
@@ -124,6 +124,10 @@ macOS 개발 환경을 한 번에 초기화하기 위한 dotfiles 프로젝트�
   - App Store에서 앱 ID 검색: `mas search "<앱 이름>"`
   - 최신 macOS에서는 `mas signin`이 지원되지 않으므로, 실행 전에 Mac App Store 앱에서 Apple 계정으로 먼저 로그인해야 합니다.
 - **macOS 환경 설정 수정**: `scripts/macos.sh`에서 원하는 `defaults write` 항목을 추가·수정하거나 제거하세요.
+  - **macOS Tahoe(26.x) AutoFill 휴리스틱 비활성화 원복**: OTP 자동완성 등 시스템 휴리스틱 자동완성을 다시 켜려면 아래 명령을 실행한 뒤 앱을 재시작(또는 재로그인)하세요:
+    ```bash
+    defaults delete NSGlobalDomain NSAutoFillHeuristicControllerEnabled
+    ```
 - **Zsh / Oh My Zsh 설정 수정**: `config/zsh/zprofile`(환경변수/`PATH`), `config/zsh/zshrc`(Oh My Zsh 테마·플러그인 및 대화형 셸 연동), `config/zsh/zsh_aliases`(별칭)를 편집하면 심볼릭 링크로 즉시 반영됩니다. 머신별 로컬 설정은 `~/.zprofile.local`, `~/.zshrc.local`에 두면 자동으로 로드되며 Git에 포함되지 않습니다.
 - **Vim / Neovim 설정 수정**: `config/vim/vimrc`를 편집하면 `~/.vimrc`와 `~/.config/nvim/init.vim` 모두에 즉시 반영됩니다. 머신별 추가 설정은 `~/.vimrc.local`에 작성하면 자동 로드됩니다.
 - **Git 글로벌 설정 수정**: `config/git/gitconfig`(`user.name`, `user.email`, GPG 커밋/태그 서명 포함)와 `config/git/ignore`를 편집하면 심볼릭 링크로 즉시 반영됩니다. GPG 키 UID가 `user.email`과 다르다면 `user.signingkey` 주석을 해제해 키 ID를 지정하세요.

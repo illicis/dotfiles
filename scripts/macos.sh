@@ -49,6 +49,14 @@ defaults write NSGlobalDomain NSAutomaticPeriodSubstitutionEnabled -bool false
 defaults write NSGlobalDomain NSAutomaticQuoteSubstitutionEnabled -bool false
 defaults write NSGlobalDomain NSAutomaticDashSubstitutionEnabled -bool false
 
+# Work around macOS Tahoe (26.x) AutoFill heuristic bug (input lag / resource leaks)
+MACOS_VERSION="$(sw_vers -productVersion)"
+MACOS_MAJOR="${MACOS_VERSION%%.*}"
+if [[ "$MACOS_MAJOR" == "26" ]]; then
+  log_info "macOS Tahoe (${MACOS_VERSION}) 감지: AutoFill 휴리스틱 컨트롤러 전역 비활성화 적용 중..."
+  defaults write NSGlobalDomain NSAutoFillHeuristicControllerEnabled -bool false
+fi
+
 # ------------------------------------------------------------------------------
 # Trackpad
 # ------------------------------------------------------------------------------
